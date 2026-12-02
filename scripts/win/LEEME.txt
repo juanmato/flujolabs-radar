@@ -1,0 +1,17 @@
+RADAR DE PROCESOS - Windows
+
+(Si tenes el archivo RadarDeProcesos-...-setup.exe, es mas simple: doble clic y segui el asistente.)
+
+Para instalar:
+  1. Descomprimi este zip completo en cualquier carpeta (clic derecho > Extraer todo).
+  2. Doble clic en "Instalar.cmd".
+     Si Windows muestra "Windows protegio su PC", elegi "Mas informacion" > "Ejecutar de todas formas".
+     (Aparece porque la aplicacion no tiene firma digital de pago.)
+  3. Abri "Radar de Procesos" desde el Escritorio o el menu Inicio.
+
+No necesita permisos de administrador. Se instala solo para tu usuario.
+
+Para usarla sin instalar: abri la carpeta "app" y ejecuta "Radar de Procesos.exe".
+
+Para desinstalar: Configuracion > Aplicaciones > Radar de Procesos > Desinstalar.
+Tus datos quedan en %APPDATA%\Radar de Procesos.

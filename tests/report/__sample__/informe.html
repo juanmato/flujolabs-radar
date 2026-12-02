@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Diagnóstico de automatización — Ferretería Los Andes S.R.L.</title>
+<style>
+:root{--acc:#0f766e;--acc-soft:#e6f4f2;--ink:#1f2937;--mute:#64748b;--line:#e2e8f0;--bg:#fff}
+*{box-sizing:border-box}
+html{background:#fff;color-scheme:light}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.doc{max-width:900px;margin:0 auto;padding:32px 36px 56px}
+h1,h2,h3,h4{color:#0f172a;line-height:1.25;margin:0 0 .5em}
+h2{font-size:22px;margin-top:2.2em;padding-bottom:.35em;border-bottom:2px solid var(--acc);color:var(--acc)}
+h3{font-size:16px;margin-top:1.6em}
+h4{font-size:14px;margin-top:1.2em;color:#334155}
+p{margin:.5em 0}
+.muted{color:var(--mute)}
+.small{font-size:12px}
+.cover{min-height:520px;display:flex;flex-direction:column;justify-content:center;border-left:8px solid var(--acc);padding:40px 36px;background:#fff}
+.cover .kicker{letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;font-size:13px}
+.cover h1{font-size:42px;margin:.3em 0 .6em}
+.cover .client{font-size:24px;font-weight:600}
+.cover .meta{margin-top:1.6em;color:var(--mute);font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.kpi{border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:8px;padding:14px 16px;background:#fff;page-break-inside:avoid;break-inside:avoid}
+.kpi .v{font-size:30px;font-weight:700;color:var(--acc);line-height:1.1}
+.kpi .l{font-size:12.5px;color:var(--mute);margin-top:6px}
+.box{border:1px solid var(--line);background:var(--acc-soft);border-radius:8px;padding:14px 18px;margin:18px 0;page-break-inside:avoid;break-inside:avoid}
+.box h3{margin-top:0}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0;background:#fff;page-break-inside:avoid;break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:10px 0;page-break-inside:avoid;break-inside:avoid}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:12px;color:#334155;font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.wide{overflow-x:auto}
+.rank{font-size:12px}
+.rank th,.rank td{padding:5px 6px}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.chart{margin:12px 0;page-break-inside:avoid;break-inside:avoid}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin:12px 0;padding:0;list-style:none;font-size:13px}
+.legend li{display:flex;gap:8px;align-items:baseline;page-break-inside:avoid;break-inside:avoid}
+.badge{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:11px;color:#fff;text-align:center;font-size:12px;font-weight:700;flex:none}
+.phase{margin:14px 0;page-break-inside:avoid;break-inside:avoid}
+.phase h3{margin:0 0 6px}
+.phase ul{margin:4px 0 0;padding-left:20px}
+ul.plain{padding-left:20px;margin:.4em 0}
+li{margin:3px 0}
+.ficha{page-break-before:always;break-before:page;padding-top:8px}
+.fichas-head + .ficha{page-break-before:auto;break-before:auto}
+.ficha h2{margin-top:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sum li{list-style:none}
+.pos{color:#0f766e;font-weight:600}
+.neg{color:#b91c1c;font-weight:600}
+blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--acc);background:#f8fafc;page-break-inside:avoid;break-inside:avoid}
+blockquote footer{font-size:12px;color:var(--mute);margin-top:2px}
+.notice{border-left:4px solid #b45309;background:#fffbeb;padding:8px 12px;margin:10px 0;border-radius:4px;page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:16mm 14mm}
+@media screen and (max-width:640px){.cols,.legend{grid-template-columns:1fr}.doc{padding:16px}}
+@media print{
+  body{font-size:12.5px}
+  .doc{max-width:none;padding:0}
+  .cover{min-height:240mm;page-break-after:always;break-after:page}
+  h2{page-break-after:avoid;break-after:avoid}
+  h3,h4{page-break-after:avoid;break-after:avoid}
+  .wide{overflow:visible}
+  .rank{font-size:10.5px}
+  .kpi .v{font-size:24px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body><div class="doc">
+<header class="cover">
+<div class="kicker">Informe para la dirección</div>
+<h1>Diagnóstico de automatización</h1>
+<div class="client">Ferretería Los Andes S.R.L.</div>
+<div>Proyecto: Diagnóstico 2026</div>
+<div class="meta">5 de marzo de 2026 · Preparado por Agencia Norte</div>
+</header>
+<section><h2>Resumen</h2>
+<div class="kpis">
+<div class="kpi"><div class="v">1.152</div><div class="l">horas por año que hoy consumen los procesos relevados</div></div>
+<div class="kpi"><div class="v">330</div><div class="l">horas por año que se pueden recuperar</div></div>
+<div class="kpi"><div class="v">$ 2.147.600</div><div class="l">ahorro anual estimado</div></div>
+<div class="kpi"><div class="v">5 / 1</div><div class="l">procesos relevados / procesos que recomendamos priorizar</div></div>
+</div>
+<p class="small muted">Las horas recuperables y el ahorro suman solo los procesos de las fases 1 a 3 de la hoja de ruta (para priorizar o revisar). No incluyen los procesos en espera, los diferidos, los que conviene mantener manuales, los que necesitan más información ni las propuestas rechazadas.</p>
+<p>Relevamos <strong>5</strong> procesos de Ferretería Los Andes S.R.L.. Hoy consumen unas <strong>1.152 horas por año</strong>, el equivalente a 0,7 personas trabajando a tiempo completo. Estimamos que se podrían recuperar <strong>330 horas por año</strong> (29% del total), lo que representa un ahorro de <strong>$ 2.147.600 por año</strong>. Recomendamos empezar por el proceso de la fase 1 y 2 de la hoja de ruta con la etiqueta «Priorizar»: tiene mucho para ganar y es relativamente fácil de automatizar.</p>
+<div class="box"><h3>Cómo leer este informe</h3><ul class="plain">
+<li><strong>Potencial</strong>: qué parte del tiempo que hoy se dedica a un proceso se podría ahorrar con la propuesta. Va de 0 a 100%.</li>
+<li><strong>Facilidad</strong>: qué tan simple sería automatizarlo (pocas aplicaciones, trabajo estable, buena documentación, sistemas que se pueden conectar). Va de 0 a 100.</li>
+<li>Todas las cifras son <strong>estimaciones</strong> hechas con supuestos que mostramos en cada ficha y en la sección «Método y supuestos». Si un dato cambia, el resultado cambia.</li>
+</ul></div></section>
+<section><h2>Mapa de prioridades</h2>
+<p>Cada círculo es un proceso. Cuanto más a la derecha, más fácil de automatizar; cuanto más arriba, más tiempo se puede ahorrar. El tamaño indica las horas por año que se recuperarían. Las líneas punteadas marcan los umbrales que usamos para recomendar (potencial 60% y facilidad 65).</p>
+<div class="chart"><svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de prioridades: facilidad contra potencial de ahorro" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif"><rect x="0" y="0" width="760" height="470" fill="#fff"/><rect x="500.8" y="16" width="235.2" height="157.60000000000002" fill="#e6f4f2"/><rect x="64" y="16" width="436.8" height="157.60000000000002" fill="#fff7ed"/><rect x="500.8" y="173.60000000000002" width="235.2" height="236.39999999999998" fill="#fff7ed"/><rect x="64" y="173.60000000000002" width="436.8" height="236.39999999999998" fill="#f1f5f9"/><rect x="64" y="16" width="672" height="394" fill="none" stroke="#cbd5e1"/><line x1="64" y1="410" x2="64" y2="415" stroke="#94a3b8"/><text x="64" y="429" font-size="12" fill="#64748b" text-anchor="middle">0</text><line x1="59" y1="410" x2="64" y2="410" stroke="#94a3b8"/><text x="55" y="414" font-size="12" fill="#64748b" text-anchor="end">0%</text><line x1="232" y1="410" x2="232" y2="415" stroke="#94a3b8"/><text x="232" y="429" font-size="12" fill="#64748b" text-anchor="middle">25</text><line x1="59" y1="311.5" x2="64" y2="311.5" stroke="#94a3b8"/><text x="55" y="315.5" font-size="12" fill="#64748b" text-anchor="end">25%</text><line x1="400" y1="410" x2="400" y2="415" stroke="#94a3b8"/><text x="400" y="429" font-size="12" fill="#64748b" text-anchor="middle">50</text><line x1="59" y1="213" x2="64" y2="213" stroke="#94a3b8"/><text x="55" y="217" font-size="12" fill="#64748b" text-anchor="end">50%</text><line x1="568" y1="410" x2="568" y2="415" stroke="#94a3b8"/><text x="568" y="429" font-size="12" fill="#64748b" text-anchor="middle">75</text><line x1="59" y1="114.5" x2="64" y2="114.5" stroke="#94a3b8"/><text x="55" y="118.5" font-size="12" fill="#64748b" text-anchor="end">75%</text><line x1="736" y1="410" x2="736" y2="415" stroke="#94a3b8"/><text x="736" y="429" font-size="12" fill="#64748b" text-anchor="middle">100</text><line x1="59" y1="16" x2="64" y2="16" stroke="#94a3b8"/><text x="55" y="20" font-size="12" fill="#64748b" text-anchor="end">100%</text><text x="400" y="454" font-size="13" fill="#334155" text-anchor="middle" font-weight="600">Facilidad de automatizar (0 a 100)</text><text transform="translate(16 213) rotate(-90)" font-size="13" fill="#334155" text-anchor="middle" font-weight="600">Potencial de ahorro (%)</text><line x1="500.8" y1="16" x2="500.8" y2="410" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="64" y1="173.60000000000002" x2="736" y2="173.60000000000002" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6 5"/><text x="504.8" y="404" font-size="11" fill="#0f766e">facilidad 65</text><text x="732" y="168.60000000000002" font-size="11" fill="#0f766e" text-anchor="end">potencial 60%</text><text x="726" y="38" font-size="14" font-weight="700" fill="#475569" fill-opacity=".55" text-anchor="end" letter-spacing="1.5">PRIORIZAR</text><text x="74" y="38" font-size="14" font-weight="700" fill="#475569" fill-opacity=".55" text-anchor="start" letter-spacing="1.5">REVISAR</text><text x="726" y="400" font-size="14" font-weight="700" fill="#475569" fill-opacity=".55" text-anchor="end" letter-spacing="1.5">REVISAR</text><text x="74" y="400" font-size="14" font-weight="700" fill="#475569" fill-opacity=".55" text-anchor="start" letter-spacing="1.5">DIFERIR</text><circle class="dot" cx="547.8" cy="94.8" r="26.0" fill="#0f766e" fill-opacity=".85" stroke="#fff" stroke-width="1.5"><title>1. Alta de cliente</title></circle><text x="547.8" y="98.8" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text><circle class="dot" cx="400.0" cy="134.2" r="20.5" fill="#b45309" fill-opacity=".85" stroke="#fff" stroke-width="1.5"><title>2. Conciliación bancaria</title></circle><text x="400.0" y="138.2" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text><circle class="dot" cx="601.6" cy="55.4" r="18.2" fill="#6d28d9" fill-opacity=".85" stroke="#fff" stroke-width="1.5"><title>3. Pedidos a proveedores; &quot;urgentes&quot; y otros</title></circle><text x="601.6" y="59.4" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text><circle class="dot" cx="198.4" cy="291.8" r="14.7" fill="#64748b" fill-opacity=".85" stroke="#fff" stroke-width="1.5"><title>4. &lt;script&gt;alert(1)&lt;/script&gt;</title></circle><text x="198.4" y="295.8" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text></svg></div>
+<ol class="legend" style="list-style:none">
+<li><span class="badge" style="background:#0f766e">1</span><span>Alta de cliente <span class="muted small">· 230 h/año recuperables</span></span></li>
+<li><span class="badge" style="background:#b45309">2</span><span>Conciliación bancaria <span class="muted small">· 100 h/año recuperables</span></span></li>
+<li><span class="badge" style="background:#6d28d9">3</span><span>Pedidos a proveedores; &quot;urgentes&quot; y otros <span class="muted small">· 60 h/año recuperables</span></span></li>
+<li><span class="badge" style="background:#64748b">4</span><span>&lt;script&gt;alert(1)&lt;/script&gt; <span class="muted small">· 20 h/año recuperables</span></span></li>
+</ol>
+<div class="card"><strong>Procesos que no aparecen en el mapa por falta de datos:</strong>
+<ul class="plain"><li>5. Facturación</li></ul>
+</div>
+</section>
+<section><h2>Ranking</h2><p>Ordenado por ahorro anual estimado, de mayor a menor.</p>
+<div class="wide"><table class="rank"><thead><tr><th>N.º</th><th>Proceso</th><th class="n">Veces por mes</th><th class="n">Min. por vez</th><th class="n">Horas/año hoy</th><th class="n">Potencial</th><th>Facilidad</th><th class="n">Horas/año recuperables</th><th class="n">Ahorro anual</th><th>Recomendación</th><th>Tratamiento propuesto</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>Alta de cliente</strong></td><td class="n">120</td><td class="n">12</td><td class="n">288</td><td class="n">80%</td><td>72 (fácil)</td><td class="n">230</td><td class="n">$ 1.497.600</td><td><span class="tag" style="background:#0f766e">Priorizar</span></td><td>Automatizar con reglas</td></tr>
+<tr><td>2</td><td><strong>Conciliación bancaria</strong></td><td class="n">120</td><td class="n">12</td><td class="n">288</td><td class="n">70%</td><td>50 (media)</td><td class="n">100</td><td class="n">$ 650.000</td><td><span class="tag" style="background:#b45309">Revisar</span></td><td>Automatizar con reglas</td></tr>
+<tr><td>3</td><td><strong>Pedidos a proveedores; &quot;urgentes&quot; y otros</strong></td><td class="n">120</td><td class="n">12</td><td class="n">288</td><td class="n">90%</td><td>80 (fácil)</td><td class="n">60</td><td class="n">$ 390.000</td><td><span class="tag" style="background:#6d28d9">En espera</span></td><td>Automatizar con reglas</td></tr>
+<tr><td>4</td><td><strong>&lt;script&gt;alert(1)&lt;/script&gt;</strong></td><td class="n">120</td><td class="n">12</td><td class="n">288</td><td class="n">30%</td><td>20 (difícil)</td><td class="n">20</td><td class="n">$ 130.000</td><td><span class="tag" style="background:#64748b">Diferir</span></td><td>Mantener manual</td></tr>
+<tr><td>5</td><td><strong>Facturación</strong></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td>—</td><td class="n">—</td><td class="n">—</td><td><span class="tag" style="background:#9f1239">Falta información</span></td><td>—</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>Hoja de ruta</h2>
+<p class="small muted">El ahorro anual de las fases 1 a 3 es el que se suma en el resumen ($ 2.147.600 por año). El de los demás grupos se muestra como referencia y no entra en ese total.</p>
+<div class="phase card"><h3>Fase 1 · Resultados rápidos</h3><p class="small muted">Mucho para ganar y fáciles de resolver. Es por donde conviene empezar.</p><ul>
+<li><strong>Alta de cliente</strong> — Automatizar con reglas; ahorro anual $ 1.497.600</li>
+</ul></div>
+<div class="phase card"><h3>Fase 2 · Núcleo</h3><p class="small muted">Procesos de buen valor con una dificultad razonable.</p><ul>
+<li><strong>Conciliación bancaria</strong> — Automatizar con reglas; ahorro anual $ 650.000</li>
+</ul></div>
+<div class="phase card"><h3>En espera</h3><p class="small muted">Se postergan porque hay un cambio mayor planificado o una decisión pendiente.</p><ul>
+<li><strong>Pedidos a proveedores; &quot;urgentes&quot; y otros</strong> — Automatizar con reglas; ahorro anual $ 390.000 <span class="muted small">(no se suma al total: está en espera)</span></li>
+</ul></div>
+<div class="phase card"><h3>No automatizar por ahora</h3><p class="small muted">El beneficio no justifica el esfuerzo o conviene que lo siga haciendo una persona.</p><ul>
+<li><strong>&lt;script&gt;alert(1)&lt;/script&gt;</strong> — Mantener manual; ahorro anual $ 130.000 <span class="muted small">(no se suma al total: se propone mantenerlo manual)</span></li>
+</ul></div>
+<div class="phase card"><h3>Falta información</h3><p class="small muted">No hay datos suficientes para recomendar algo responsable.</p><ul>
+<li><strong>Facturación</strong> — —; ahorro anual — <span class="muted small">(no se suma al total: falta información para calcularlo)</span></li>
+</ul></div>
+</section>
+<section><h2>Hallazgos</h2>
+<h3>Lo que nos contaron no coincide con lo que medimos</h3><ul class="plain"><li>En <strong>Alta de cliente</strong>, el paso «Cargar en el ERP»: nos dijeron que lleva 6 min y lo medimos en 11 min (83% más de lo contado).</li></ul><h3>Trabajo que nadie mencionó</h3><ul class="plain"><li>En <strong>Alta de cliente</strong> se observó la tarea «Verificar CUIT en la web de AFIP» (9 casos) que nadie mencionó en las entrevistas.</li></ul><h3>Procesos que se hacen de muchas maneras</h3><ul class="plain"><li><strong>Alta de cliente</strong> se hace de 5 formas distintas; la más común cubre solo el 45% de los casos. Conviene ordenarlo antes de automatizar.</li></ul><h3>Mucho copiar y pegar o cambio de aplicación</h3><ul class="plain"><li><strong>Alta de cliente</strong> tiene mucho copiar y pegar: unas 5,2 veces por caso, señal de datos que se pasan a mano de un sistema a otro.</li><li><strong>Alta de cliente</strong> obliga a saltar entre aplicaciones unas 14 veces por caso.</li></ul>
+</section>
+<section class="fichas-head"><h2 style="page-break-before:always;break-before:page">Ficha de cada proceso</h2><p>Una página por proceso, con los números, de dónde sale cada dato y qué falta para afinarlo.</p></section>
+<section class="ficha">
+<h2>1. Alta de cliente <span class="tag" style="background:#0f766e">Priorizar</span></h2>
+<p>Descripción de Alta de cliente</p>
+<p class="small muted">Responsable: Marta Gómez · Personas que lo hacen: 2</p>
+<h3>Los números</h3>
+<table><thead><tr><th>Dato</th><th class="n">Valor</th><th>De dónde sale</th></tr></thead><tbody>
+<tr><td>Veces por mes</td><td class="n">120</td><td>medido en el registro del sistema</td></tr>
+<tr><td>Minutos por vez</td><td class="n">12</td><td>medido en pantalla</td></tr>
+<tr><td>Horas por año que consume hoy</td><td class="n">288</td><td>calculado con los dos datos anteriores, sin sumar repetición de trabajo porque el tiempo medido ya la incluye y 2 min de revisión por vez</td></tr>
+<tr><td>Costo por hora</td><td class="n">$ 6.500</td><td>valor por defecto del proyecto</td></tr>
+<tr><td>Horas por año recuperables</td><td class="n">230</td><td>horas de hoy × potencial</td></tr>
+<tr><td>Ahorro anual estimado</td><td class="n">$ 1.497.600</td><td>horas recuperables × costo por hora</td></tr>
+<tr><td>Equivale a</td><td class="n">0,13</td><td>personas a tiempo completo</td></tr>
+</tbody></table>
+<p>Nivel de confianza: <strong>alta</strong>. Fuentes con datos: entrevistas y declaraciones, registro del sistema, observación en pantalla.</p>
+<div class="cols"><div class="card"><h4>Potencial: 80%</h4>
+<ul class="plain sum"><li><strong>Se parte de 100</strong></li><li><span class="neg">−6 pts</span> &nbsp;Información no estructurada <span class="muted small">— 70% estructurada</span></li><li><span class="neg">−14 pts</span> &nbsp;Necesita criterio <span class="muted small">— nivel 2 de 5</span></li><li><strong>= 80%</strong></li></ul>
+</div><div class="card"><h4>Facilidad: 72 (fácil)</h4>
+<ul class="plain sum"><li><strong>Se parte de 100</strong></li><li><span class="neg">−16 pts</span> &nbsp;Aplicaciones extra <span class="muted small">— 2 aplicaciones además de la principal</span></li><li><span class="pos">+10 pts</span> &nbsp;Acceso por API <span class="muted small">— hay API</span></li><li><strong>= 72</strong></li></ul>
+</div></div>
+<h3>Pasos tal como los describieron</h3>
+<table><thead><tr><th>Paso</th><th>Quién</th><th>Sistema</th><th class="n">Min.</th><th>Regla</th></tr></thead><tbody>
+<tr><td>1. Recibir el pedido</td><td>Administración</td><td>Correo</td><td class="n">3</td><td>Si falta el CUIT, se pide al cliente</td></tr>
+<tr><td>2. Cargar en el ERP</td><td>Administración</td><td>ERP</td><td class="n">6</td><td>—</td></tr>
+</tbody></table>
+<h3>Lo que nos contaron frente a lo que medimos</h3>
+<table><thead><tr><th>Paso</th><th class="n">Contado (min)</th><th class="n">Medido (min)</th><th class="n">Veces observado</th><th class="n">Diferencia</th></tr></thead><tbody>
+<tr><td>Cargar en el ERP</td><td class="n">6</td><td class="n">11</td><td class="n">12</td><td class="n">+83%</td></tr>
+<tr><td>Recibir el pedido</td><td class="n">3</td><td class="n">3,2</td><td class="n">12</td><td class="n">+7%</td></tr>
+</tbody></table>
+<h3>Trabajo que nadie mencionó</h3>
+<ul class="plain"><li>Verificar CUIT en la web de AFIP <span class="muted">(visto en 9 casos)</span></li></ul>
+<h3>Formas distintas de hacerlo</h3>
+<p class="small muted">Se encontraron 5 formas distintas en los casos vistos en registro del sistema. Estas son las más frecuentes:</p>
+<table><thead><tr><th>Recorrido</th><th class="n">Casos</th><th class="n">% de los casos</th><th>Visto en</th></tr></thead><tbody>
+<tr><td>Recibir → Cargar → Avisar</td><td class="n">135</td><td class="n">45%</td><td>registro del sistema</td></tr>
+<tr><td>Recibir → Corregir → Cargar</td><td class="n">90</td><td class="n">30%</td><td>registro del sistema</td></tr>
+</tbody></table>
+<h3>Recomendación</h3>
+<table><tbody><tr><th>Tratamiento propuesto</th><td>Automatizar con reglas</td></tr><tr><th>Casos alcanzados por la propuesta</th><td>85%</td></tr><tr><th>Estado de revisión</th><td>Pendiente de revisión</td></tr><tr><th>Origen</th><td>sugerencia generada con inteligencia artificial</td></tr></tbody></table>
+<div class="notice">Sugerencia automática pendiente de revisión: todavía no la validó una persona del equipo.</div>
+<p><strong>Por qué:</strong> Reglas claras y datos digitales.</p>
+<p><strong>Supuestos:</strong> El ERP mantiene su API actual.</p>
+<h3>Evidencia citada</h3>
+<blockquote>«Cada pedido lo cargo a mano, son unos &quot;10 minutos&quot;»<footer>Entrevista con Marta · min 12:30</footer></blockquote>
+<h3>Qué falta para afinar este número</h3>
+<ul class="plain"><li>Confirmar cuántos casos hay en temporada alta</li></ul>
+</section>
+<section class="ficha">
+<h2>2. Conciliación bancaria <span class="tag" style="background:#b45309">Revisar</span></h2>
+<p>Descripción de Conciliación bancaria</p>
+<p class="small muted">Responsable: Marta Gómez · Personas que lo hacen: 2</p>
+<h3>Los números</h3>
+<table><thead><tr><th>Dato</th><th class="n">Valor</th><th>De dónde sale</th></tr></thead><tbody>
+<tr><td>Veces por mes</td><td class="n">120</td><td>según lo que nos contaron</td></tr>
+<tr><td>Minutos por vez</td><td class="n">12</td><td>según lo que nos contaron</td></tr>
+<tr><td>Horas por año que consume hoy</td><td class="n">288</td><td>calculado con los dos datos anteriores, sumando 10% de repetición de trabajo y 2 min de revisión por vez</td></tr>
+<tr><td>Costo por hora</td><td class="n">$ 6.500</td><td>valor por defecto del proyecto</td></tr>
+<tr><td>Horas por año recuperables</td><td class="n">100</td><td>horas de hoy × potencial</td></tr>
+<tr><td>Ahorro anual estimado</td><td class="n">$ 650.000</td><td>horas recuperables × costo por hora</td></tr>
+<tr><td>Equivale a</td><td class="n">0,13</td><td>personas a tiempo completo</td></tr>
+</tbody></table>
+<p>Nivel de confianza: <strong>media</strong>. Fuentes con datos: entrevistas y declaraciones.</p>
+<div class="cols"><div class="card"><h4>Potencial: 70%</h4>
+<ul class="plain sum"><li><strong>Se parte de 100</strong></li><li><span class="neg">−6 pts</span> &nbsp;Información no estructurada <span class="muted small">— 70% estructurada</span></li><li><span class="neg">−14 pts</span> &nbsp;Necesita criterio <span class="muted small">— nivel 2 de 5</span></li><li><strong>= 70%</strong></li></ul>
+</div><div class="card"><h4>Facilidad: 50 (media)</h4>
+<ul class="plain sum"><li><strong>Se parte de 100</strong></li><li><span class="neg">−16 pts</span> &nbsp;Aplicaciones extra <span class="muted small">— 2 aplicaciones además de la principal</span></li><li><span class="pos">+10 pts</span> &nbsp;Acceso por API <span class="muted small">— hay API</span></li><li><strong>= 50</strong></li></ul>
+</div></div>
+<h3>Pasos tal como los describieron</h3>
+<table><thead><tr><th>Paso</th><th>Quién</th><th>Sistema</th><th class="n">Min.</th><th>Regla</th></tr></thead><tbody>
+<tr><td>1. Recibir el pedido</td><td>Administración</td><td>Correo</td><td class="n">3</td><td>Si falta el CUIT, se pide al cliente</td></tr>
+<tr><td>2. Cargar en el ERP</td><td>Administración</td><td>ERP</td><td class="n">6</td><td>—</td></tr>
+</tbody></table>
+<h3>Recomendación</h3>
+<table><tbody><tr><th>Tratamiento propuesto</th><td>Automatizar con reglas</td></tr><tr><th>Casos alcanzados por la propuesta</th><td>85%</td></tr><tr><th>Estado de revisión</th><td>Pendiente de revisión</td></tr><tr><th>Origen</th><td>sugerencia generada con inteligencia artificial</td></tr></tbody></table>
+<div class="notice">Sugerencia automática pendiente de revisión: todavía no la validó una persona del equipo.</div>
+<p><strong>Por qué:</strong> Reglas claras y datos digitales.</p>
+<p><strong>Supuestos:</strong> El ERP mantiene su API actual.</p>
+<h3>Evidencia citada</h3>
+<blockquote>«Cada pedido lo cargo a mano, son unos &quot;10 minutos&quot;»<footer>Entrevista con Marta · min 12:30</footer></blockquote>
+<h3>Qué falta para afinar este número</h3>
+<ul class="plain"><li>Confirmar cuántos casos hay en temporada alta</li></ul>
+</section>
+<section class="ficha">
+<h2>3. Pedidos a proveedores; &quot;urgentes&quot; y otros <span class="tag" style="background:#6d28d9">En espera</span></h2>
+<p>Descripción de Pedidos a proveedores; &quot;urgentes&quot; y otros</p>
+<p class="small muted">Responsable: Marta Gómez · Personas que lo hacen: 2</p>
+<h3>Los números</h3>
+<table><thead><tr><th>Dato</th><th class="n">Valor</th><th>De dónde sale</th></tr></thead><tbody>
+<tr><td>Veces por mes</td><td class="n">120</td><td>medido en el registro del sistema</td></tr>
+<tr><td>Minutos por vez</td><td class="n">12</td><td>medido en pantalla</td></tr>
+<tr><td>Horas por año que consume hoy</td><td class="n">288</td><td>calculado con los dos datos anteriores, sin sumar repetición de trabajo porque el tiempo medido ya la incluye y 2 min de revisión por vez</td></tr>
+<tr><td>Costo por hora</td><td class="n">$ 6.500</td><td>valor por defecto del proyecto</td></tr>
+<tr><td>Horas por año recuperables</td><td class="n">60</td><td>horas de hoy × potencial</td></tr>
+<tr><td>Ahorro anual estimado</td><td class="n">$ 390.000</td><td>horas recuperables × costo por hora</td></tr>
+<tr><td>Equivale a</td><td class="n">0,13</td><td>personas a tiempo completo</td></tr>
+</tbody></table>
+<p>Nivel de confianza: <strong>alta</strong>. Fuentes con datos: entrevistas y declaraciones.</p>
+<div class="cols"><div class="card"><h4>Potencial: 90%</h4>
+<ul class="plain sum"><li><strong>Se parte de 100</strong></li><li><span class="neg">−6 pts</span> &nbsp;Información no estructurada <span class="muted small">— 70% estructurada</span></li><li><span class="neg">−14 pts</span> &nbsp;Necesita criterio <span class="muted small">— nivel 2 de 5</span></li><li><strong>= 90%</strong></li></ul>
+</div><div class="card"><h4>Facilidad: 80 (fácil)</h4>
+<ul class="plain sum"><li><strong>Se parte de 100</strong></li><li><span class="neg">−16 pts</span> &nbsp;Aplicaciones extra <span class="muted small">— 2 aplicaciones además de la principal</span></li><li><span class="pos">+10 pts</span> &nbsp;Acceso por API <span class="muted small">— hay API</span></li><li><strong>= 80</strong></li></ul>
+</div></div>
+<h3>Pasos tal como los describieron</h3>
+<table><thead><tr><th>Paso</th><th>Quién</th><th>Sistema</th><th class="n">Min.</th><th>Regla</th></tr></thead><tbody>
+<tr><td>1. Recibir el pedido</td><td>Administración</td><td>Correo</td><td class="n">3</td><td>Si falta el CUIT, se pide al cliente</td></tr>
+<tr><td>2. Cargar en el ERP</td><td>Administración</td><td>ERP</td><td class="n">6</td><td>—</td></tr>
+</tbody></table>
+<h3>Recomendación</h3>
+<table><tbody><tr><th>Tratamiento propuesto</th><td>Automatizar con reglas</td></tr><tr><th>Casos alcanzados por la propuesta</th><td>85%</td></tr><tr><th>Estado de revisión</th><td>Pendiente de revisión</td></tr><tr><th>Origen</th><td>sugerencia generada con inteligencia artificial</td></tr></tbody></table>
+<div class="notice">Sugerencia automática pendiente de revisión: todavía no la validó una persona del equipo.</div>
+<p><strong>Por qué:</strong> Reglas claras y datos digitales.</p>
+<p><strong>Supuestos:</strong> El ERP mantiene su API actual.</p>
+<h3>Evidencia citada</h3>
+<blockquote>«Cada pedido lo cargo a mano, son unos &quot;10 minutos&quot;»<footer>Entrevista con Marta · min 12:30</footer></blockquote>
+<h3>Qué falta para afinar este número</h3>
+<ul class="plain"><li>Confirmar cuántos casos hay en temporada alta</li></ul>
+</section>
+<section class="ficha">
+<h2>4. &lt;script&gt;alert(1)&lt;/script&gt; <span class="tag" style="background:#64748b">Diferir</span></h2>
+<p>Descripción de &lt;script&gt;alert(1)&lt;/script&gt;</p>
+<p class="small muted">Responsable: Marta Gómez · Personas que lo hacen: 2</p>
+<h3>Los números</h3>
+<table><thead><tr><th>Dato</th><th class="n">Valor</th><th>De dónde sale</th></tr></thead><tbody>
+<tr><td>Veces por mes</td><td class="n">120</td><td>medido en el registro del sistema</td></tr>
+<tr><td>Minutos por vez</td><td class="n">12</td><td>medido en pantalla</td></tr>
+<tr><td>Horas por año que consume hoy</td><td class="n">288</td><td>calculado con los dos datos anteriores, sin sumar repetición de trabajo porque el tiempo medido ya la incluye y 2 min de revisión por vez</td></tr>
+<tr><td>Costo por hora</td><td class="n">$ 6.500</td><td>valor por defecto del proyecto</td></tr>
+<tr><td>Horas por año recuperables</td><td class="n">20</td><td>horas de hoy × potencial</td></tr>
+<tr><td>Ahorro anual estimado</td><td class="n">$ 130.000</td><td>horas recuperables × costo por hora</td></tr>
+<tr><td>Equivale a</td><td class="n">0,13</td><td>personas a tiempo completo</td></tr>
+</tbody></table>
+<p>Nivel de confianza: <strong>baja</strong>. Fuentes con datos: entrevistas y declaraciones.</p>
+<div class="cols"><div class="card"><h4>Potencial: 30%</h4>
+<ul class="plain sum"><li><strong>Se parte de 100</strong></li><li><span class="neg">−6 pts</span> &nbsp;Información no estructurada <span class="muted small">— 70% estructurada</span></li><li><span class="neg">−14 pts</span> &nbsp;Necesita criterio <span class="muted small">— nivel 2 de 5</span></li><li><strong>= 30%</strong></li></ul>
+</div><div class="card"><h4>Facilidad: 20 (difícil)</h4>
+<ul class="plain sum"><li><strong>Se parte de 100</strong></li><li><span class="neg">−16 pts</span> &nbsp;Aplicaciones extra <span class="muted small">— 2 aplicaciones además de la principal</span></li><li><span class="pos">+10 pts</span> &nbsp;Acceso por API <span class="muted small">— hay API</span></li><li><strong>= 20</strong></li></ul>
+</div></div>
+<h3>Pasos tal como los describieron</h3>
+<table><thead><tr><th>Paso</th><th>Quién</th><th>Sistema</th><th class="n">Min.</th><th>Regla</th></tr></thead><tbody>
+<tr><td>1. Recibir el pedido</td><td>Administración</td><td>Correo</td><td class="n">3</td><td>Si falta el CUIT, se pide al cliente</td></tr>
+<tr><td>2. Cargar en el ERP</td><td>Administración</td><td>ERP</td><td class="n">6</td><td>—</td></tr>
+</tbody></table>
+<h3>Recomendación</h3>
+<table><tbody><tr><th>Tratamiento propuesto</th><td>Mantener manual</td></tr><tr><th>Estado de revisión</th><td>Validado</td></tr><tr><th>Origen</th><td>cargada por una persona del equipo</td></tr></tbody></table>
+<p><strong>Por qué:</strong> Dice &lt;b&gt;&quot;mucho&quot;&lt;/b&gt; &amp; más</p>
+<p><strong>Supuestos:</strong> El ERP mantiene su API actual.</p>
+<h3>Evidencia citada</h3>
+<blockquote>«&lt;b&gt;hola&lt;/b&gt; &amp; &quot;chau&quot;»<footer>&lt;img src=x onerror=1&gt;</footer></blockquote>
+<h3>Qué falta para afinar este número</h3>
+<ul class="plain"><li>Confirmar cuántos casos hay en temporada alta</li></ul>
+</section>
+<section class="ficha">
+<h2>5. Facturación <span class="tag" style="background:#9f1239">Falta información</span></h2>
+<p>Descripción de Facturación</p>
+<p class="small muted">Responsable: Marta Gómez · Personas que lo hacen: 2</p>
+<h3>Los números</h3>
+<table><thead><tr><th>Dato</th><th class="n">Valor</th><th>De dónde sale</th></tr></thead><tbody>
+<tr><td>Veces por mes</td><td class="n">—</td><td>sin dato</td></tr>
+<tr><td>Minutos por vez</td><td class="n">—</td><td>sin dato</td></tr>
+<tr><td>Horas por año que consume hoy</td><td class="n">—</td><td>calculado con los dos datos anteriores y 2 min de revisión por vez</td></tr>
+<tr><td>Costo por hora</td><td class="n">$ 6.500</td><td>valor por defecto del proyecto</td></tr>
+<tr><td>Horas por año recuperables</td><td class="n">—</td><td>horas de hoy × potencial</td></tr>
+<tr><td>Ahorro anual estimado</td><td class="n">—</td><td>horas recuperables × costo por hora</td></tr>
+</tbody></table>
+<p>Nivel de confianza: <strong>baja</strong>. Fuentes con datos: entrevistas y declaraciones.</p>
+<div class="cols"><div class="card"><h4>Potencial: 0%</h4>
+<ul class="plain sum"><li><strong>Se parte de 100</strong></li><li><strong>= 0%</strong></li></ul>
+</div><div class="card"><h4>Facilidad: 0 (difícil)</h4>
+<ul class="plain sum"><li><strong>Se parte de 100</strong></li><li><strong>= 0</strong></li></ul>
+</div></div>
+<h3>Pasos tal como los describieron</h3>
+<p class="muted">Todavía no se cargaron los pasos de este proceso.</p>
+<h3>Recomendación</h3>
+<p class="muted">Todavía no hay una propuesta de tratamiento para este proceso.</p>
+<h3>Qué falta para afinar este número</h3>
+<p class="muted">No detectamos datos pendientes importantes.</p>
+</section>
+<section style="page-break-before:always;break-before:page"><h2>Método y supuestos</h2>
+<h3>Cómo calculamos</h3><ul class="plain">
+<li><strong>Horas por año hoy</strong> = veces por mes × 12 × (minutos por vez + minutos de revisión) ÷ 60. Si los minutos por vez son <strong>declarados</strong>, además se multiplican por (1 + proporción de trabajo repetido). Si son <strong>medidos</strong> (pantalla o registro), no se suma el trabajo repetido, porque lo medido ya incluye las veces que se rehizo algo; sí se suman los minutos de revisión.</li>
+<li><strong>Veces por mes medidas en el registro</strong> = casos del registro ÷ días cubiertos × 30,44. Los días cubiertos son la unión de los tramos entre el primer y el último evento de cada exportación, contando cada tramo como mínimo 30 días. Así, una exportación mensual con pocos casos el mismo día no infla la frecuencia, y el hueco entre dos exportaciones separadas no se cuenta. Hacen falta al menos 3 casos.</li>
+<li><strong>Horas recuperables</strong> = horas por año hoy × potencial.</li>
+<li><strong>Ahorro anual</strong> = horas recuperables × costo por hora. Si un proceso no tiene costo propio, usamos $ 6.500 por hora.</li>
+<li><strong>Equivalente en personas</strong> = horas recuperables ÷ (220 días laborables por año × 8 horas por día).</li>
+<li>Preferimos los tiempos <strong>medidos</strong> (pantalla o registro del sistema) a los declarados; los medidos de pantalla cuentan solo el tiempo realmente activo.</li>
+</ul>
+<h3>Potencial</h3><p>Se parte de 100% y se descuenta, como máximo: 30 puntos si la información de entrada no está estructurada, 20 si no es digital, 20 por variabilidad (formas distintas de hacer lo mismo) y 20 por necesidad de criterio humano. El descuento real es proporcional a cada situación.</p>
+<h3>Facilidad</h3><p>Se parte de 100 y se resta 8 puntos por cada aplicación adicional, 10 por cada punto de inestabilidad del proceso y 5 por cada punto de documentación faltante. Se suman 10 puntos si los sistemas se pueden conectar por API. Bandas: fácil, media y difícil.</p>
+<h3>Qué significa cada recomendación</h3><ul class="plain">
+<li><span class="tag" style="background:#0f766e">Priorizar</span> Potencial de 60% o más <em>y</em> facilidad de 65 o más.</li>
+<li><span class="tag" style="background:#b45309">Revisar</span> Se cumple solo una de las dos condiciones: hay que mirarlo con más detalle.</li>
+<li><span class="tag" style="background:#64748b">Diferir</span> No se cumple ninguna: por ahora no conviene invertir.</li>
+<li><span class="tag" style="background:#6d28d9">En espera</span> Hay un cambio mayor planificado en el proceso o una decisión pendiente.</li>
+<li><span class="tag" style="background:#9f1239">Falta información</span> Todavía no hay información suficiente para calcular.</li>
+</ul>
+<p><span class="tag" style="background:#9f1239">Sin evaluar</span> Si todavía no se cargó la evaluación de un proceso, el potencial y la facilidad se calculan con valores supuestos. <span class="tag" style="background:#9f1239">Sin confirmar</span> Si la evaluación salió de una entrevista y nadie la confirmó, se usan esos datos sin confirmar. En los dos casos, esos procesos no se recomiendan para priorizar (como mucho quedan en «Revisar») hasta que una persona confirme la evaluación.</p>
+</section>
+<section><h2>Privacidad</h2><ul class="plain">
+<li>Los datos se obtuvieron <strong>con consentimiento</strong> de las personas involucradas.</li>
+<li>El análisis es <strong>por proceso y no por persona</strong>: no se evalúa el desempeño individual.</li>
+<li>La observación en pantalla registra <strong>solo el nombre de la aplicación y los tiempos</strong>. No se guardan títulos de ventana, contenido de documentos ni lo que se escribe.</li>
+<li>Los registros de sistemas se usan únicamente para contar casos, tiempos y pasos.</li>
+</ul></section>
+</div></body></html>

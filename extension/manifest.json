@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Radar de Procesos: sitios elegidos",
+  "short_name": "Radar",
+  "version": "1.0.0",
+  "description": "Informa a Radar, solo en los sitios que elijas y mientras grabás, qué solicitudes hace la página (dominio, método, estado, duración) y qué acciones hacés (pegar, guardar, escritura sin texto).",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "webRequest", "scripting", "alarms"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Radar: sin vincular" },
+  "options_ui": { "page": "options.html", "open_in_tab": true }
+}

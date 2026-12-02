@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Radar: sitios elegidos</title>
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; color: #15213a; max-width: 640px; margin: 32px auto; padding: 0 16px; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      .estado { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #eaf7ff; font-weight: 600; }
+      .estado.rec { background: #1e9e4a; color: #fff; }
+      .estado.mal { background: #fde8e8; color: #9b1c1c; }
+      section { margin: 24px 0; }
+      input[type='text'] { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; }
+      button { font: inherit; padding: 6px 12px; cursor: pointer; }
+      ul { list-style: none; padding: 0; }
+      li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #eaf7ff; }
+      li span { flex: 1; }
+      .nota { color: #556; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <h1>Radar: sitios elegidos</h1>
+    <p>Estado: <span id="estado" class="estado">…</span></p>
+
+    <section>
+      <label for="codigo"><strong>Código de vinculación</strong> (lo muestra Radar en Ajustes)</label>
+      <input id="codigo" type="text" autocomplete="off" spellcheck="false" placeholder="47615-…" />
+      <p><button id="guardar">Vincular</button> <button id="olvidar">Desvincular</button> <span id="aviso" class="nota"></span></p>
+    </section>
+
+    <section>
+      <strong>Sitios que Radar habilitó para esta grabación</strong>
+      <ul id="sitios"></ul>
+      <p class="nota" id="sinSitios">Radar no está grabando o no eligió sitios.</p>
+      <p class="nota">Después de dar permiso, recargá las pestañas de ese sitio que ya estuvieran abiertas.</p>
+    </section>
+
+    <section class="nota">
+      <strong>Qué se informa:</strong> dominio, método, estado, duración y errores de las solicitudes; cantidad de veces
+      que pegás, copiás, cortás, deshacés, rehacés, guardás o escribís. <strong>Qué nunca se informa:</strong> lo que
+      escribís, el portapapeles, valores de campos, contraseñas, direcciones completas, consultas, cabeceras ni contenido.
+    </section>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

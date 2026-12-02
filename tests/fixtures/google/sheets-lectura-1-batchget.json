@@ -1,0 +1,34 @@
+{
+  "_nota": "La misma primera lectura FICTICIA, con la forma de spreadsheets.values.batchGet (valueRenderOption=FORMULA, majorDimension=ROWS) más la lista de hojas de spreadsheets.get?fields=sheets.properties.",
+  "batchGet": {
+    "spreadsheetId": "1FicticioPedidosPrueba0000aaaa",
+    "valueRanges": [
+      {
+        "range": "Pedidos!A1:E9",
+        "majorDimension": "ROWS",
+        "values": [
+          ["Cliente", "Producto", "Cantidad", "Precio", "Total"],
+          ["Cliente Ficticio SA", "Tornillo inventado", 10, 1234.5, "=C2*D2"],
+          ["Distribuidora Inventada", "Tuerca inventada", 5, 99.25, "=C3*D3"],
+          [],
+          [],
+          [],
+          ["", "Valor viejo ficticio"],
+          [],
+          ["", "", "Texto para borrar ficticio"]
+        ]
+      },
+      {
+        "range": "'Clientes'!B2:C2",
+        "majorDimension": "ROWS",
+        "values": [["Contacto Inventado", true]]
+      }
+    ]
+  },
+  "sheetsMeta": {
+    "sheets": [
+      { "properties": { "sheetId": 0, "title": "Pedidos" } },
+      { "properties": { "sheetId": 1234567, "title": "Clientes" } }
+    ]
+  }
+}

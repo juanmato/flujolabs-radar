@@ -1,0 +1,7 @@
+﻿N.º;Proceso;Responsable;Veces por mes;Fuente de veces por mes;Minutos por vez;Fuente de minutos por vez;Horas por año hoy;Potencial (%);Facilidad (0-100);Banda de facilidad;Horas por año recuperables;Ahorro anual (ARS);Recomendación;Tratamiento propuesto;Casos alcanzados por la propuesta (%);Confianza;Estado de revisión;Origen de la propuesta;Evaluación del proceso
+1;Alta de cliente;Marta Gómez;120;medido en el registro del sistema;12;medido en pantalla;288;80;72;fácil;230,4;1497600;Priorizar;Automatizar con reglas;85;alta;Pendiente de revisión;sugerencia generada con inteligencia artificial;cargada
+2;Conciliación bancaria;Marta Gómez;120;según lo que nos contaron;12;según lo que nos contaron;288;70;50;media;100;650000;Revisar;Automatizar con reglas;85;media;Pendiente de revisión;sugerencia generada con inteligencia artificial;cargada
+3;"Pedidos a proveedores; ""urgentes""
+y otros";Marta Gómez;120;medido en el registro del sistema;12;medido en pantalla;288;90;80;fácil;60;390000;En espera;Automatizar con reglas;85;alta;Pendiente de revisión;sugerencia generada con inteligencia artificial;cargada
+4;<script>alert(1)</script>;Marta Gómez;120;medido en el registro del sistema;12;medido en pantalla;288;30;20;difícil;20;130000;Diferir;Mantener manual;;baja;Validado;cargada por una persona del equipo;cargada
+5;Facturación;Marta Gómez;;sin dato;;sin dato;;;;;;;Falta información;;;baja;;;cargada

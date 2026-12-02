@@ -1,0 +1,85 @@
+{
+  "_nota": "Respuesta FICTICIA con la forma de Drive Activity API v2 (activity:query). Ids, títulos, personas y correos inventados.",
+  "activities": [
+    {
+      "primaryActionDetail": { "create": { "new": {} } },
+      "actors": [{ "user": { "knownUser": { "personName": "people/999000111222333444", "isCurrentUser": true } }, "_emailAgregadoParaLaPrueba": "persona.ficticia@ejemplo-ficticio.invalid" }],
+      "actions": [{ "detail": { "create": { "new": {} } } }],
+      "targets": [{ "driveItem": { "name": "items/1FicticioPedidosPrueba0000aaaa", "title": "Pedidos de prueba", "mimeType": "application/vnd.google-apps.spreadsheet", "owner": { "user": { "knownUser": { "personName": "people/999000111222333444" } } } } }],
+      "timestamp": "2026-11-20T13:00:00.000Z"
+    },
+    {
+      "primaryActionDetail": { "edit": {} },
+      "actors": [
+        { "user": { "knownUser": { "personName": "people/999000111222333444", "isCurrentUser": true } } },
+        { "user": { "knownUser": { "personName": "people/888777666555444333", "isCurrentUser": false } } }
+      ],
+      "actions": [{ "detail": { "edit": {} } }],
+      "targets": [
+        { "driveItem": { "name": "items/1FicticioPedidosPrueba0000aaaa", "title": "Pedidos de prueba" } },
+        { "driveItem": { "name": "items/1FicticioPedidosPrueba0000aaaa", "title": "Pedidos de prueba" } }
+      ],
+      "timeRange": { "startTime": "2026-11-20T13:05:00.000Z", "endTime": "2026-11-20T13:12:00.000Z" }
+    },
+    {
+      "primaryActionDetail": { "rename": { "oldTitle": "Pedidos diciembre", "newTitle": "Pedidos enero borrador" } },
+      "actors": [{ "user": { "knownUser": { "personName": "people/999000111222333444", "isCurrentUser": true } } }],
+      "targets": [{ "driveItem": { "name": "items/1FicticioPedidosPrueba0000aaaa", "title": "Pedidos enero borrador" } }],
+      "timestamp": "2026-11-20T13:15:00.000Z"
+    },
+    {
+      "primaryActionDetail": { "move": { "addedParents": [{ "driveItem": { "name": "items/0FicticiaCarpetaDestino00zz", "title": "Carpeta Secreta Destino" } }], "removedParents": [{ "driveItem": { "name": "items/0FicticiaCarpetaOrigen000yy", "title": "Carpeta Origen Ficticia" } }] } },
+      "actors": [{ "user": { "knownUser": { "personName": "people/999000111222333444", "isCurrentUser": true } } }],
+      "targets": [{ "driveItem": { "name": "items/1FicticioPedidosPrueba0000aaaa", "title": "Pedidos de prueba" } }],
+      "timestamp": "2026-11-20T13:20:00.000Z"
+    },
+    {
+      "primaryActionDetail": { "comment": { "post": { "subtype": "ADDED" }, "mentionedUsers": [{ "knownUser": { "personName": "people/777666555444333222" } }, { "deletedUser": {} }] } },
+      "actors": [{ "user": { "knownUser": { "personName": "people/888777666555444333", "isCurrentUser": false } }, "_emailAgregadoParaLaPrueba": "otra.persona@ejemplo-ficticio.invalid" }],
+      "targets": [{ "fileComment": { "legacyCommentId": "AAAAFicticioComentario01", "legacyDiscussionId": "AAAAFicticioComentario01", "linkToDiscussion": "https://docs.google.com/ficticio/comentario", "parent": { "name": "items/1FicticioPedidosPrueba0000aaaa", "title": "Pedidos de prueba" } } }],
+      "timestamp": "2026-11-20T13:25:00.000Z"
+    },
+    {
+      "primaryActionDetail": { "permissionChange": { "addedPermissions": [{ "role": "WRITER", "user": { "knownUser": { "personName": "people/666555444333222111" } } }, { "role": "READER", "domain": { "name": "ejemplo-ficticio.invalid" } }] } },
+      "actors": [{ "user": { "knownUser": { "personName": "people/999000111222333444", "isCurrentUser": true } } }],
+      "targets": [{ "driveItem": { "name": "items/1FicticioPedidosPrueba0000aaaa", "title": "Pedidos de prueba" } }],
+      "timestamp": "2026-11-20T13:27:00.000Z"
+    },
+    {
+      "primaryActionDetail": { "delete": { "type": "TRASH" } },
+      "actors": [{ "user": { "knownUser": { "personName": "people/999000111222333444", "isCurrentUser": true } } }],
+      "targets": [{ "driveItem": { "name": "items/1FicticioPedidosPrueba0000aaaa", "title": "Pedidos de prueba" } }],
+      "timestamp": "2026-11-20T13:30:00.000Z"
+    },
+    {
+      "primaryActionDetail": { "restore": { "type": "UNTRASH" } },
+      "actors": [{ "user": { "knownUser": { "personName": "people/999000111222333444", "isCurrentUser": true } } }],
+      "targets": [{ "driveItem": { "name": "items/1FicticioPedidosPrueba0000aaaa", "title": "Pedidos de prueba" } }],
+      "timestamp": "2026-11-20T13:32:00.000Z"
+    },
+    {
+      "primaryActionDetail": { "edit": {} },
+      "actors": [{ "user": { "knownUser": { "personName": "people/555444333222111000", "isCurrentUser": false } } }],
+      "targets": [{ "driveItem": { "name": "items/1FicticioOtroDocumentoNoElegido99", "title": "Documento Ajeno Ficticio" } }],
+      "timestamp": "2026-11-20T13:10:00.000Z"
+    },
+    {
+      "primaryActionDetail": { "edit": {} },
+      "actors": [{ "administrator": {} }],
+      "targets": [{ "driveItem": { "name": "items/1FicticioStockPrueba00000bbbb", "title": "Stock de prueba" } }],
+      "timestamp": "2026-11-20T13:40:00.000Z"
+    },
+    {
+      "primaryActionDetail": { "settingsChange": { "restrictionChanges": [{ "feature": "SHARING_OUTSIDE_DOMAIN", "newRestriction": "FULLY_RESTRICTED" }] } },
+      "actors": [{ "user": { "knownUser": { "personName": "people/999000111222333444", "isCurrentUser": true } } }],
+      "targets": [{ "driveItem": { "name": "items/1FicticioStockPrueba00000bbbb", "title": "Stock de prueba" } }],
+      "timestamp": "2026-11-20T13:41:00.000Z"
+    },
+    {
+      "primaryActionDetail": { "edit": {} },
+      "actors": [{ "user": { "knownUser": { "personName": "people/999000111222333444", "isCurrentUser": true } } }],
+      "targets": [{ "driveItem": { "name": "items/1FicticioPedidosPrueba0000aaaa" } }]
+    }
+  ],
+  "nextPageToken": ""
+}

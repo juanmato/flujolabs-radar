@@ -1,0 +1,49 @@
+{
+  "_nota": "Segunda lectura FICTICIA: B7 editada, D2:D4 pegado, C9 borrada, E2 con otra fórmula, hoja 'Pedidos' renombrada (mismo gid 0), hoja 'Notas' agregada.",
+  "spreadsheetId": "1FicticioPedidosPrueba0000aaaa",
+  "properties": { "title": "Pedidos de prueba" },
+  "sheets": [
+    {
+      "properties": { "sheetId": 0, "title": "Pedidos noviembre" },
+      "data": [
+        {
+          "startRow": 0,
+          "startColumn": 0,
+          "rowData": [
+            { "values": [{ "userEnteredValue": { "stringValue": "Cliente" } }, { "userEnteredValue": { "stringValue": "Producto" } }, { "userEnteredValue": { "stringValue": "Cantidad" } }, { "userEnteredValue": { "stringValue": "Precio" } }, { "userEnteredValue": { "stringValue": "Total" } }] },
+            { "values": [{ "userEnteredValue": { "stringValue": "Cliente Ficticio SA" } }, { "userEnteredValue": { "stringValue": "Tornillo inventado" } }, { "userEnteredValue": { "numberValue": 10 } }, { "userEnteredValue": { "numberValue": 777.75 } }, { "userEnteredValue": { "formulaValue": "=C2*D2*1.22" } }] },
+            { "values": [{ "userEnteredValue": { "stringValue": "Distribuidora Inventada" } }, { "userEnteredValue": { "stringValue": "Tuerca inventada" } }, { "userEnteredValue": { "numberValue": 5 } }, { "userEnteredValue": { "numberValue": 888.5 } }, { "userEnteredValue": { "formulaValue": "=C3*D3" } }] },
+            { "values": [{}, {}, {}, { "userEnteredValue": { "numberValue": 999.125 } }] },
+            {},
+            {},
+            { "values": [{}, { "userEnteredValue": { "stringValue": "Valor nuevo ficticio" } }] },
+            {},
+            { "values": [{}, {}, { "userEnteredValue": { "stringValue": "" } }] }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": { "sheetId": 1234567, "title": "Clientes" },
+      "data": [
+        {
+          "startRow": 1,
+          "startColumn": 1,
+          "rowData": [
+            { "values": [{ "userEnteredValue": { "stringValue": "Contacto Inventado" } }, { "userEnteredValue": { "boolValue": true } }] }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": { "sheetId": 55, "title": "Notas" },
+      "data": [
+        {
+          "rowData": [
+            { "values": [{ "userEnteredValue": { "stringValue": "Nota reservada ficticia" } }] }
+          ]
+        }
+      ]
+    }
+  ]
+}
