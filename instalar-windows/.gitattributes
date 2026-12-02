@@ -1,0 +1,2 @@
+radar.part-* -text -diff
+*.cmd text eol=crlf
